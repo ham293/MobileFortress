@@ -159,6 +159,7 @@ public class 炮弹 : MonoBehaviour
 
     private void 爆炸()
     {
+        音频管理.播放音效("爆炸", 0.85f);
         if (已爆炸)
         {
             return;

@@ -11,6 +11,7 @@ public class 金币系统 : MonoBehaviour
 
     [SerializeField, Tooltip("游戏开始时的金币数量")]
     private int 初始金币 = 100;
+    private float 上次金币音效;
 
     /// <summary>当前金币</summary>
     public int 当前金币 { get; private set; }
@@ -54,6 +55,12 @@ public class 金币系统 : MonoBehaviour
         if (数量 > 0)
         {
             累计获得 += 数量;
+
+            if (Time.unscaledTime - 上次金币音效 > 0.05f)
+            {
+                上次金币音效 = Time.unscaledTime;
+                音频管理.播放音效("金币", 0.3f);
+            }
         }
 
         金币变化?.Invoke(当前金币);

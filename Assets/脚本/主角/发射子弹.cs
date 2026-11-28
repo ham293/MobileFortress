@@ -275,6 +275,7 @@ public class 发射子弹 : MonoBehaviour
 
     private void 发射()
     {
+        音频管理.播放音效("射击_箭", 0.35f);
         Vector2 起点 = 枪口 != null ? (Vector2)枪口.position : (Vector2)transform.position;
         Vector2 方向 = 计算发射方向(起点);
 

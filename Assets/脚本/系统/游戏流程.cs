@@ -46,6 +46,7 @@ public class 游戏流程 : MonoBehaviour
         Time.timeScale = 0f;
 
         创建界面();
+        音频管理.播放音乐("BGM_开始", 0.28f);
     }
 
     private void Start()
@@ -150,10 +151,12 @@ public class 游戏流程 : MonoBehaviour
 
         已开始 = true;
         开始时间 = Time.timeAsDouble;
+        音频管理.播放音效("点击", 0.6f);
         敌人行为.重置统计();
         Time.timeScale = 1f;
 
         启用玩家操作();
+        音频管理.播放音乐("BGM_战斗", 0.32f);
 
         if (开始界面 != null)
         {
@@ -241,6 +244,8 @@ public class 游戏流程 : MonoBehaviour
     private void 显示通关界面()
     {
         Time.timeScale = 0f;
+        音频管理.停止音乐();
+        音频管理.播放音效("通关", 0.85f);
         禁用玩家操作();
 
         if (画布根 == null)
@@ -317,6 +322,8 @@ public class 游戏流程 : MonoBehaviour
     private void 显示结束界面()
     {
         Time.timeScale = 0f;
+        音频管理.停止音乐();
+        音频管理.播放音效("失败", 0.85f);
 
         if (画布根 == null)
         {

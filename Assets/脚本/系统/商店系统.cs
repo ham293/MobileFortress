@@ -175,6 +175,8 @@ public class 商店系统 : MonoBehaviour
 
         界面.SetActive(true);
         刷新();
+        音频管理.播放音乐("BGM_商店", 0.28f);
+        音频管理.播放音效("点击", 0.5f);
     }
 
     public void 关闭商店()
@@ -197,6 +199,8 @@ public class 商店系统 : MonoBehaviour
         }
 
         启用玩家操作();
+        音频管理.播放音乐("BGM_战斗", 0.32f);
+        音频管理.播放音效("点击", 0.5f);
     }
 
     private void 禁用玩家操作()
@@ -233,6 +237,7 @@ public class 商店系统 : MonoBehaviour
         }
 
         金币.添加(-定义.价格);
+        音频管理.播放音效("购买", 0.75f);
         模块实例 新模块 = new 模块实例();
         新模块.定义 = 定义;
         新模块.已投入金币 = 定义.价格;
@@ -376,6 +381,7 @@ public class 商店系统 : MonoBehaviour
         金币.添加(-费用);
         模块.已投入金币 += 费用;
         模块.等级++;
+        音频管理.播放音效("升级", 0.8f);
 
         if (模块.行为 != null)
         {

@@ -67,6 +67,7 @@ public class 主角生命 : MonoBehaviour
     /// <summary>受到伤害; 无敌时间内不会重复扣血</summary>
     public void 受伤(float 伤害)
     {
+        音频管理.播放音效("受伤", 0.7f);
         if (伤害 <= 0f || 无敌剩余 > 0f || 已死亡)
         {
             return;
