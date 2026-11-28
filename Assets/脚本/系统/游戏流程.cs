@@ -21,6 +21,9 @@ public class 游戏流程 : MonoBehaviour
     [SerializeField, Tooltip("通关时间(秒); 1200 = 20分钟")]
     private float 通关时间 = 1200f;
 
+    [SerializeField, Tooltip("每局开始/重新开始时的初始金币")]
+    private int 初始金币 = 100;
+
     private 移动[] 移动组件;
     private 冲刺[] 冲刺组件;
     private 发射子弹[] 发射组件;
@@ -55,7 +58,7 @@ public class 游戏流程 : MonoBehaviour
             金币 = 金币对象.AddComponent<金币系统>();
         }
 
-        金币.重置到初始();
+        金币.设置初始金币(初始金币);
 
         if (FindObjectOfType<金币显示>() == null)
         {

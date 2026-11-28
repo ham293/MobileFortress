@@ -59,6 +59,13 @@ public class 金币系统 : MonoBehaviour
         金币变化?.Invoke(当前金币);
     }
 
+    /// <summary>设置本局初始金币并立即重置 (供游戏流程配置).</summary>
+    public void 设置初始金币(int 数量)
+    {
+        初始金币 = Mathf.Max(1, 数量);
+        重置到初始();
+    }
+
     /// <summary>重开/重新开始后恢复到初始金币</summary>
     public void 重置到初始()
     {
