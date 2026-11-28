@@ -195,7 +195,7 @@ public class 商店系统 : MonoBehaviour
 
         if (生命 == null || !生命.已死亡)
         {
-            Time.timeScale = 1f;
+            游戏速度.应用到运行中();
         }
 
         启用玩家操作();

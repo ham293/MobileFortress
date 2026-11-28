@@ -30,6 +30,8 @@ public class 游戏流程 : MonoBehaviour
     private 刷怪器[] 刷怪组件;
 
     private Font 字体;
+    private Button[] 倍速按钮;
+    private Image[] 倍速按钮图;
 
     private void Awake()
     {
@@ -153,7 +155,7 @@ public class 游戏流程 : MonoBehaviour
         开始时间 = Time.timeAsDouble;
         音频管理.播放音效("点击", 0.6f);
         敌人行为.重置统计();
-        Time.timeScale = 1f;
+        游戏速度.应用到运行中();
 
         启用玩家操作();
         音频管理.播放音乐("BGM_战斗", 0.32f);
@@ -175,6 +177,15 @@ public class 游戏流程 : MonoBehaviour
         {
             退出游戏();
             return;
+        }
+
+        if (已开始 && !已结束)
+        {
+            if (Input.GetKeyDown(KeyCode.Alpha1)) 设置倍速(1f);
+            if (Input.GetKeyDown(KeyCode.Alpha2)) 设置倍速(2f);
+            if (Input.GetKeyDown(KeyCode.Alpha3)) 设置倍速(3f);
+            if (Input.GetKeyDown(KeyCode.Alpha4)) 设置倍速(4f);
+            if (Input.GetKeyDown(KeyCode.Alpha5)) 设置倍速(5f);
         }
 
         if (!已开始 || 计时文字 == null)
@@ -239,6 +250,7 @@ public class 游戏流程 : MonoBehaviour
 
         创建开始界面(画布对象.transform);
         创建计时器(画布对象.transform);
+        创建倍速条(画布对象.transform);
     }
 
     private void 显示通关界面()
@@ -455,6 +467,82 @@ public class 游戏流程 : MonoBehaviour
         按钮文字.color = Color.white;
 
         创建退出按钮(开始界面.transform, -120f);
+    }
+
+    private void 创建倍速条(Transform 父物体)
+    {
+        float[] 倍速 = { 1f, 2f, 3f, 4f, 5f };
+        string[] 标签 = { "1x", "2x", "3x", "4x", "5x" };
+        倍速按钮 = new Button[倍速.Length];
+        倍速按钮图 = new Image[倍速.Length];
+
+        GameObject 根 = new GameObject("倍速条", typeof(RectTransform));
+        根.transform.SetParent(父物体, false);
+        RectTransform 根矩形 = 根.GetComponent<RectTransform>();
+        根矩形.anchorMin = new Vector2(0f, 1f);
+        根矩形.anchorMax = new Vector2(0f, 1f);
+        根矩形.pivot = new Vector2(0f, 1f);
+        根矩形.anchoredPosition = new Vector2(20f, -16f);
+        根矩形.sizeDelta = new Vector2(380f, 40f);
+
+        for (int i = 0; i < 倍速.Length; i++)
+        {
+             GameObject 按钮对象 = new GameObject("倍速" + 标签[i], typeof(RectTransform), typeof(Image), typeof(Button));
+            按钮对象.transform.SetParent(根.transform, false);
+            RectTransform 矩形 = 按钮对象.GetComponent<RectTransform>();
+            矩形.anchorMin = new Vector2(0f, 1f);
+            矩形.anchorMax = new Vector2(0f, 1f);
+            矩形.pivot = new Vector2(0f, 1f);
+            矩形.anchoredPosition = new Vector2(i * 72f, 0f);
+            矩形.sizeDelta = new Vector2(64f, 36f);
+
+            Image 图 = 按钮对象.GetComponent<Image>();
+            图.color = new Color(0.12f, 0.16f, 0.22f, 0.92f);
+            Button 按钮 = 按钮对象.GetComponent<Button>();
+            按钮.targetGraphic = 图;
+            float 当前 = 倍速[i];
+            按钮.onClick.AddListener(() => 设置倍速(当前));
+
+            Text 文字 = 创建文字("文字", 按钮对象.transform, 标签[i], 20,
+                TextAnchor.MiddleCenter, Vector2.zero, new Vector2(64f, 36f));
+            文字.color = Color.white;
+
+            倍速按钮[i] = 按钮;
+            倍速按钮图[i] = 图;
+        }
+
+        根.transform.SetAsFirstSibling();
+
+        刷新倍速按钮();
+    }
+
+    private void 设置倍速(float 倍速)
+    {
+        游戏速度.设置(倍速);
+        刷新倍速按钮();
+    }
+
+    private void 刷新倍速按钮()
+    {
+        if (倍速按钮图 == null)
+        {
+            return;
+        }
+
+        float[] 倍速 = { 1f, 2f, 3f, 4f, 5f };
+
+        for (int i = 0; i < 倍速按钮图.Length; i++)
+        {
+            if (倍速按钮图[i] == null)
+            {
+                continue;
+            }
+
+            bool 选中 = Mathf.Approximately(游戏速度.当前倍速, 倍速[i]);
+            倍速按钮图[i].color = 选中
+                ? new Color(1f, 0.68f, 0.18f, 1f)
+                : new Color(0.12f, 0.16f, 0.22f, 0.92f);
+        }
     }
 
     private void 创建计时器(Transform 父物体)
