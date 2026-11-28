@@ -49,9 +49,17 @@ public class 游戏流程 : MonoBehaviour
     {
         金币系统 金币 = FindObjectOfType<金币系统>();
 
-        if (金币 != null)
+        if (金币 == null)
         {
-            金币.重置到初始();
+            GameObject 金币对象 = new GameObject("金币系统");
+            金币 = 金币对象.AddComponent<金币系统>();
+        }
+
+        金币.重置到初始();
+
+        if (FindObjectOfType<金币显示>() == null)
+        {
+            new GameObject("金币HUD").AddComponent<金币显示>();
         }
     }
 
