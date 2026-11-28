@@ -21,9 +21,17 @@ public class 金币系统 : MonoBehaviour
     /// <summary>金币变化事件 (当前金币)</summary>
     public event Action<int> 金币变化;
 
+    private const int 默认初始金币 = 100;
+
     private void Awake()
     {
         实例 = this;
+
+        if (初始金币 <= 0)
+        {
+            初始金币 = 默认初始金币;
+        }
+
         当前金币 = 初始金币;
         累计获得 = 0;
     }
@@ -54,6 +62,11 @@ public class 金币系统 : MonoBehaviour
     /// <summary>重开/重新开始后恢复到初始金币</summary>
     public void 重置到初始()
     {
+        if (初始金币 <= 0)
+        {
+            初始金币 = 默认初始金币;
+        }
+
         当前金币 = 初始金币;
         累计获得 = 0;
         金币变化?.Invoke(当前金币);
