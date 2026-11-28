@@ -58,7 +58,7 @@ public class 游戏流程 : MonoBehaviour
             金币 = 金币对象.AddComponent<金币系统>();
         }
 
-        金币.设置初始金币(初始金币);
+        金币.设置初始金币(初始金币 > 0 ? 初始金币 : 100);
 
         if (FindObjectOfType<金币显示>() == null)
         {
