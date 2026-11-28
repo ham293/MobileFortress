@@ -157,6 +157,12 @@ public class 游戏流程 : MonoBehaviour
 
     private void Update()
     {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            退出游戏();
+            return;
+        }
+
         if (!已开始 || 计时文字 == null)
         {
             return;
@@ -343,6 +349,41 @@ public class 游戏流程 : MonoBehaviour
         Text 按钮文字 = 创建文字("按钮文字", 按钮对象.transform, "重新开始", 36,
             TextAnchor.MiddleCenter, Vector2.zero, new Vector2(320f, 90f));
         按钮文字.color = Color.white;
+
+        创建退出按钮(结束界面.transform, -130f);
+    }
+
+    private void 退出游戏()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
+    private void 创建退出按钮(Transform 父物体, float 纵坐标)
+    {
+        GameObject 按钮对象 = new GameObject("退出按钮", typeof(RectTransform), typeof(Image), typeof(Button));
+        按钮对象.transform.SetParent(父物体, false);
+
+        RectTransform 按钮矩形 = 按钮对象.GetComponent<RectTransform>();
+        按钮矩形.anchorMin = new Vector2(0.5f, 0.5f);
+        按钮矩形.anchorMax = new Vector2(0.5f, 0.5f);
+        按钮矩形.pivot = new Vector2(0.5f, 0.5f);
+        按钮矩形.anchoredPosition = new Vector2(0f, 纵坐标);
+        按钮矩形.sizeDelta = new Vector2(220f, 60f);
+
+        Image 按钮背景 = 按钮对象.GetComponent<Image>();
+        按钮背景.color = new Color(0.25f, 0.28f, 0.35f, 1f);
+
+        Button 按钮 = 按钮对象.GetComponent<Button>();
+        按钮.targetGraphic = 按钮背景;
+        按钮.onClick.AddListener(退出游戏);
+
+        Text 按钮文字 = 创建文字("按钮文字", 按钮对象.transform, "退出游戏", 26,
+            TextAnchor.MiddleCenter, Vector2.zero, new Vector2(220f, 60f));
+        按钮文字.color = Color.white;
     }
 
     private void 重新开始()
@@ -394,6 +435,8 @@ public class 游戏流程 : MonoBehaviour
         Text 按钮文字 = 创建文字("按钮文字", 按钮对象.transform, "开始游戏", 36,
             TextAnchor.MiddleCenter, Vector2.zero, new Vector2(320f, 90f));
         按钮文字.color = Color.white;
+
+        创建退出按钮(开始界面.transform, -120f);
     }
 
     private void 创建计时器(Transform 父物体)
